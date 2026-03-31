@@ -67,22 +67,22 @@ export default function Dashboard() {
           <div>
             <p className="text-sm text-gray-400 font-medium">System Status</p>
             <div className="flex items-center gap-2 mt-1">
-              <div className="h-2.5 w-2.5 rounded-full bg-emerald-500 animate-pulse"></div>
-              <h3 className="text-xl font-bold text-emerald-400">Live Streaming</h3>
+              <div className="h-2.5 w-2.5 rounded-full bg-cyan-400 animate-pulse glow-box"></div>
+              <h3 className="text-xl font-bold text-cyan-400 glow-text">Live Streaming</h3>
             </div>
           </div>
-          <div className="p-3 bg-emerald-500/10 rounded-lg">
-            <Wifi className="w-6 h-6 text-emerald-500" />
+          <div className="p-3 bg-cyan-500/20 rounded-lg border border-cyan-500/30">
+            <Wifi className="w-6 h-6 text-cyan-400" />
           </div>
         </div>
 
         <div className="glass-card glass-card-hover p-5 flex items-center justify-between">
           <div>
             <p className="text-sm text-gray-400 font-medium">TPS (Windowed)</p>
-            <h3 className="text-2xl font-bold text-blue-400">{totalVolume} / sec</h3>
+            <h3 className="text-2xl font-bold text-fuchsia-400 glow-text">{totalVolume} / sec</h3>
           </div>
-          <div className="p-3 bg-blue-500/10 rounded-lg">
-            <Activity className="w-6 h-6 text-blue-500" />
+          <div className="p-3 bg-fuchsia-500/20 rounded-lg border border-fuchsia-500/30">
+            <Activity className="w-6 h-6 text-fuchsia-400" />
           </div>
         </div>
 
@@ -101,10 +101,10 @@ export default function Dashboard() {
         <div className="glass-card glass-card-hover p-5 flex items-center justify-between">
           <div>
             <p className="text-sm text-gray-400 font-medium">Fraud Detected</p>
-            <h3 className="text-2xl font-bold text-red-400">{alerts.length}</h3>
+            <h3 className="text-2xl font-bold text-rose-500 glow-text">{alerts.length}</h3>
           </div>
-          <div className="p-3 bg-red-500/10 rounded-lg">
-            <ShieldAlert className="w-6 h-6 text-red-500" />
+          <div className="p-3 bg-rose-500/20 rounded-lg border border-rose-500/30">
+            <ShieldAlert className="w-6 h-6 text-rose-500" />
           </div>
         </div>
       </div>
@@ -113,8 +113,8 @@ export default function Dashboard() {
         {/* Main Chart */}
         <div className="lg:col-span-2 glass-card p-6">
           <div className="flex justify-between items-center mb-6">
-            <h2 className="text-lg font-bold flex items-center gap-2">
-              <Activity className="w-5 h-5 text-blue-500" />
+            <h2 className="text-lg font-bold flex items-center gap-2 text-white">
+              <Activity className="w-5 h-5 text-fuchsia-400" />
               Real-Time Transaction Volume
             </h2>
           </div>
@@ -123,17 +123,17 @@ export default function Dashboard() {
               <AreaChart data={metrics}>
                 <defs>
                   <linearGradient id="colorVolume" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="#3b82f6" stopOpacity={0.3} />
-                    <stop offset="95%" stopColor="#3b82f6" stopOpacity={0} />
+                    <stop offset="5%" stopColor="#d946ef" stopOpacity={0.6} />
+                    <stop offset="95%" stopColor="#d946ef" stopOpacity={0} />
                   </linearGradient>
                 </defs>
                 <XAxis dataKey="time" stroke="#64748b" fontSize={12} tickMargin={10} />
                 <YAxis stroke="#64748b" fontSize={12} />
                 <Tooltip
-                  contentStyle={{ backgroundColor: "#1e293b", border: "1px solid #334155", borderRadius: "8px" }}
+                  contentStyle={{ backgroundColor: "rgba(10, 5, 30, 0.9)", border: "1px solid #d946ef", borderRadius: "8px", boxShadow: "0 0 15px rgba(217, 70, 239, 0.4)" }}
                   itemStyle={{ color: "#e2e8f0" }}
                 />
-                <Area type="monotone" dataKey="volume" stroke="#3b82f6" strokeWidth={3} fillOpacity={1} fill="url(#colorVolume)" />
+                <Area type="monotone" dataKey="volume" stroke="#00f0ff" strokeWidth={3} fillOpacity={1} fill="url(#colorVolume)" />
               </AreaChart>
             </ResponsiveContainer>
           </div>
@@ -142,24 +142,24 @@ export default function Dashboard() {
         {/* Live Fraud Alerts Feed */}
         <div className="glass-card p-6 flex flex-col h-full">
           <div className="flex justify-between items-center mb-6">
-            <h2 className="text-lg font-bold flex items-center gap-2 text-red-400">
-              <AlertTriangle className="w-5 h-5 text-red-500" />
+            <h2 className="text-lg font-bold flex items-center gap-2 text-rose-500 glow-text">
+              <AlertTriangle className="w-5 h-5 text-rose-500" />
               Live Fraud Alerts
             </h2>
-            <span className="text-xs bg-red-500/20 text-red-400 px-2 py-1 rounded text-red-500 font-bold animate-pulse">
+            <span className="text-xs bg-rose-500/20 border border-rose-500/50 px-2 py-1 rounded text-rose-400 font-bold animate-pulse glow-box">
               STREAMING
             </span>
           </div>
 
           <div className="flex-1 overflow-y-auto pr-2 space-y-3">
             {alerts.map((alert, idx) => (
-              <div key={`${alert.id}-${idx}`} className="bg-slate-800/50 p-3 rounded-lg border border-red-500/30 flex justify-between items-start animate-fade-in">
+              <div key={`${alert.id}-${idx}`} className="bg-[#0f0a1c] p-3 rounded-lg border border-rose-500/50 flex justify-between items-start animate-fade-in hover:shadow-[0_0_15px_rgba(244,63,94,0.3)] transition-shadow">
                 <div>
                   <div className="flex items-center gap-2">
-                    <span className="font-mono text-xs text-slate-400">{alert.id}</span>
-                    <span className="text-xs text-red-400 font-bold px-2 py-0.5 bg-red-500/10 rounded">{alert.user}</span>
+                    <span className="font-mono text-xs text-cyan-400">{alert.id}</span>
+                    <span className="text-xs text-rose-400 font-bold px-2 py-0.5 bg-rose-500/20 rounded">{alert.user}</span>
                   </div>
-                  <p className="text-sm font-medium mt-1">${alert.amount.toLocaleString()}</p>
+                  <p className="text-sm font-bold text-white mt-1">${alert.amount.toLocaleString()}</p>
                   <p className="text-xs text-slate-400 mt-1">{alert.reason}</p>
                 </div>
                 <span className="text-xs font-mono text-slate-500">{alert.time}</span>

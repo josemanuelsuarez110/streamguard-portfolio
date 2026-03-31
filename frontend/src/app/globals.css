@@ -3,14 +3,14 @@
 @tailwind utilities;
 
 :root {
-  --background: #050510;
+  --background: #02000f; /* Deep dark blue-black */
   --foreground: #ffffff;
-  --primary: #3b82f6;
-  --primary-glow: rgba(59, 130, 246, 0.4);
-  --accent: #10b981;
-  --danger: #ef4444;
-  --card-bg: rgba(30, 41, 59, 0.6);
-  --border-color: rgba(255, 255, 255, 0.08);
+  --primary: #00f0ff; /* Neon Cyan */
+  --primary-glow: rgba(0, 240, 255, 0.6);
+  --accent: #f0f; /* Neon Magenta */
+  --danger: #ff003c; /* Striking Red */
+  --card-bg: rgba(6, 4, 25, 0.8);
+  --border-color: rgba(0, 240, 255, 0.3);
 }
 
 body {

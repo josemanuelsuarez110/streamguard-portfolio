@@ -8,7 +8,7 @@ export default function Home() {
         <div className="inline-block p-1 px-3 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400 text-xs font-bold tracking-widest mb-4">
           DATA ENGINEERING PORTFOLIO
         </div>
-        <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight mb-4 text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-emerald-400 to-purple-400">
+        <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight mb-4 text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-fuchsia-400 to-purple-500 glow-text">
           StreamGuard Real-Time Platform
         </h1>
         <p className="text-slate-400 text-sm md:text-base max-w-2xl text-center">
