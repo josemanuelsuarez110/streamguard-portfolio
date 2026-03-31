@@ -1,0 +1,30 @@
+# Environments
+.env
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# Airflow logs and data
+airflow/logs/
+*.db
+
+# Spark checkpoints and logs
+spark/jobs/checkpoints/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Ignore Next.js node_modules explicitly
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+
+# IDEs
+.idea/
+.vscode/
+*.swp

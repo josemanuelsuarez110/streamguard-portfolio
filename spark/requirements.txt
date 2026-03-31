@@ -1,0 +1,4 @@
+# Spark streaming uses standard spark libraries which are pre-installed in Bitnami Spark.
+# If you want to run this locally in a virtual environment without docker:
+pyspark==3.4.1
+psycopg2-binary==2.9.9
